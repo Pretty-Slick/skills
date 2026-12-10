@@ -8,8 +8,10 @@ description: Apply Pretty Slick's WordPress and WooCommerce coding, security, pe
 Follow user instructions, project requirements, and runtime/framework compatibility first. WordPress
 Coding Standards take precedence over generic PSR-12 defaults. Inspect minimum supported PHP,
 WordPress, and WooCommerce versions before choosing syntax/APIs. Recommended companions:
-`clean-code` and `php-style`; install and activate them separately. Add `typescript-style` and
-`react-style` for JS/React work while preserving WordPress build presets.
+`clean-code` and `php-style`; install them separately. Add `typescript-style` and
+`react-style` for JS/React work while preserving WordPress build presets. Also use `typescript-style`
+for Tailwind tooling in PHP templates. Loading this skill does not load companions; an agent may
+select installed companions independently when they match the task.
 
 ## Implementation
 
@@ -77,8 +79,11 @@ Ensure compatible `squizlabs/php_codesniffer`, `wp-coding-standards/wpcs`, and t
 installer (`dealerdirect/phpcodesniffer-composer-installer`) are available when needed. Respect Composer
 plugin approval requirements. Extend the project's PHPCS ruleset, paths, exclusions, prefixes, and text
 domain; retain equivalent tooling and project-specific exceptions. Run PHPCS and relevant project
-tests for affected files. If Tailwind is used, ensure compatible official Prettier Tailwind sorting;
-use `typescript-style`'s setup guidance when available, with the correct v3 config/v4 stylesheet and
-appropriate parsers for JS and PHP-containing templates. Verify actual sorting support and preserve
-WordPress formatting rather than forcing plain HTML parsing. Review nonces, capabilities, validation, escaping, SQL, hook cost, and HPOS
+tests for affected files. Review nonces, capabilities, validation, escaping, SQL, hook cost, and HPOS
 behaviour manually where automated checks cannot prove correctness.
+
+For Tailwind projects, install a compatible `prettier-plugin-tailwindcss` as a development dependency,
+load it last, and configure the actual v3 config or v4 stylesheet. Use `typescript-style`'s detailed
+setup when available; independently verify parser/sorter integration, custom utilities, and
+affected-file formatting. Preserve PHPCS/WPCS and PHP template formatting; do not force plain HTML
+parsing or install the sorter in projects without Tailwind.

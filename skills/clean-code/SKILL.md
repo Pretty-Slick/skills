@@ -98,4 +98,5 @@ return values;
 ```
 
 Recommended companions: `typescript-style`, `react-style`, `php-style`, `laravel-style`, and
-`wordpress-style`, as relevant. Companions are separate installations and do not activate automatically.
+`wordpress-style`, as relevant. Install companions separately; loading this skill does not load them.
+An agent may select any installed companion independently when its description matches the task.

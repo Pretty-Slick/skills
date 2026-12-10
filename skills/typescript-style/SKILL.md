@@ -7,8 +7,9 @@ description: Apply Pretty Slick's JavaScript and TypeScript conventions when wri
 
 Respect explicit user instructions, project requirements, and runtime/framework compatibility before
 these defaults. Framework-specific conventions take precedence. Keep changes scoped and preserve
-behaviour during stylistic refactoring. Recommended companion: `clean-code`; install and activate it
-separately when available. React work also benefits from `react-style`.
+behaviour during stylistic refactoring. Recommended companions: `clean-code` and, for React work,
+`react-style`. Install companions separately; loading this skill does not load them. An agent may
+select an installed companion independently when it matches the task.
 
 ## Functions and types
 
@@ -85,9 +86,11 @@ existing alternatives, framework configuration, and runtime versions. Use the ex
 prefer Bun for new projects. Preserve framework rules, scripts, and ignore patterns.
 
 Ensure ESLint and Prettier exist unless an approved equivalent is already configured. If either is
-missing, install and configure the missing tool within the task's permissions. Keep Biome or another
-approved equivalent; ask before replacing it or adding a competing toolchain. Do not silently bypass
-network or installation restrictions.
+missing, install and configure the missing tool within the task's permissions. Retain approved
+alternatives such as Biome; ask before replacing them. The Tailwind sorting requirement below still
+applies: integrate a scoped Prettier sorting step with the existing workflow, avoiding competing
+formatting rules. If coexistence is not possible, explain the conflict and ask before replacing the
+existing toolchain. Do not silently bypass network or installation restrictions.
 
 Read [the tooling reference](references/tooling.md) when configuring or extending tools. Adapt the
 [ESLint flat config](assets/eslint.config.mjs) and [Prettier config](assets/prettier.config.json) to the

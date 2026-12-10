@@ -22,10 +22,15 @@ releases require Prettier 3 and are ESM-only; do not load the plugin with `requi
 compatible release or explain a required tooling change instead of silently upgrading the toolchain.
 See the [official plugin documentation](https://github.com/tailwindlabs/prettier-plugin-tailwindcss).
 
+Retain approved formatters when integrating the scoped sorting step; follow the main skill's tooling
+policy if replacement is necessary. Verify that the plugin runs, not merely that it is installed.
+
 ## Merge the template and project paths
 
 Use [the Tailwind template](../assets/prettier.tailwind.config.json) as the default Pretty Slick
-Prettier options **only for Tailwind projects**. Keep the generic template for other projects. Merge
+Prettier options **only for Tailwind projects**. Merge into the project's supported configuration, or
+copy it as `.prettierrc.json`; the template asset filename is not auto-discovered. Keep the generic
+template for other projects. Merge
 the plugin into the existing list without removing other options/plugins; ensure the Tailwind plugin
 appears once, **last**, including in applicable overrides. Check the official compatibility list;
 ordering alone cannot make an unsupported plugin combination compatible.

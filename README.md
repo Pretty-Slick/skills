@@ -13,14 +13,15 @@ guarantee that an agent activates it for every task.
 | Skill                                                | Applies to                  | Guidance                                                                               |
 | ---------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------- |
 | [clean-code](skills/clean-code/SKILL.md)             | Any language                | Readability, logical whitespace, Service extraction, cohesive architectural boundaries |
-| [typescript-style](skills/typescript-style/SKILL.md) | JS, TS, JSX, TSX            | Arrows, type aliases, control flow, ESLint and Prettier templates                      |
+| [typescript-style](skills/typescript-style/SKILL.md) | JS/TS and Tailwind tooling in any framework | Arrows, type aliases, control flow, ESLint/Prettier and Tailwind sorting              |
 | [react-style](skills/react-style/SKILL.md)           | React and React frameworks  | Functional components, props, hooks, state, accessibility, framework tooling           |
 | [php-style](skills/php-style/SKILL.md)               | PHP                         | Compatible modern syntax, typing, PSR-12 defaults, formatting and static analysis      |
 | [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament | Laravel Boost, Actions, Service boundaries, Eloquent, Pint and Larastan                |
 | [wordpress-style](skills/wordpress-style/SKILL.md)   | WordPress and WooCommerce   | WPCS, hooks, input/output security, capabilities, SQL and HPOS                         |
 
-Skills recommend companions but do not install or activate them automatically. Essential requirements
-remain in each skill so an individual installation is useful.
+Loading a skill does not install or load its companions. Agents may select any installed companion
+independently when its description matches the task. Short shared summaries are intentional so each
+skill remains useful on its own; detailed language/framework workflows stay in their owning skill.
 
 ## Actions and Services
 
@@ -49,6 +50,8 @@ APIs and behaviour, update all callers for intentional signature changes, and ex
 exceptions. Do not move existing nested Actions during unrelated work or restructure an application
 without explicit approval. Laravel Action directories and entry points do not apply to other frameworks.
 
+## Framework tooling
+
 The [Laravel Boost workflow](skills/laravel-style/SKILL.md#laravel-boost) requires using Boost whenever
 it is installed and available, starting with project discovery and version-specific documentation.
 Install missing Boost as a development dependency where compatible, preserving existing MCP settings
@@ -62,7 +65,27 @@ loaded last while preserving existing Prettier plugins/options. The
 [setup reference](skills/typescript-style/references/tailwind.md) cover v4 entry stylesheets, v3
 configuration paths, relevant class-building functions, and parser/plugin compatibility across
 frameworks. Keep the generic template for projects without Tailwind; verify actual sorting support
-for Blade/PHP templates while retaining framework formatting.
+for Blade/PHP templates while retaining framework formatting. An approved alternative formatter does
+not waive sorting: integrate a scoped Prettier step without competing rules, and ask before replacing
+an existing toolchain if coexistence is not possible.
+
+## Configuration templates
+
+Merge templates into existing project configuration, preserving framework presets, ignores, plugins,
+and approved overrides. For new configurations, use a filename the tool actually discovers:
+
+| Source template | Destination / required adaptation |
+| --- | --- |
+| [ESLint](skills/typescript-style/assets/eslint.config.mjs) | `eslint.config.mjs`; adapt file scopes, runtime globals, and framework rules |
+| [Prettier](skills/typescript-style/assets/prettier.config.json) | `.prettierrc.json` for projects without Tailwind |
+| [Tailwind Prettier](skills/typescript-style/assets/prettier.tailwind.config.json) | `.prettierrc.json` for Tailwind projects; configure the real v4 stylesheet or resolve the v3 config |
+
+Both Prettier templates share the same formatting defaults. The Tailwind template adds the official
+sorter; keep it last after existing plugins and configure only helpers actually used. Its asset
+filename is not an automatically discovered Prettier filename. See the
+[tooling reference](skills/typescript-style/references/tooling.md) before integrating either template.
+The repository's own config adds documentation settings to preserve example blocks, including
+discouraged code, and does not enable Tailwind sorting on this collection's prose and scripts.
 
 ## Compatible agents
 
@@ -77,28 +100,29 @@ Use Node.js 22.20 or later. Run from the destination project for project-scoped 
 `--global` for availability across projects. The CLI prompts for skills and agents unless selected
 explicitly. See the [CLI overview](https://github.com/vercel-labs/skills#readme).
 
-This working folder had no Git metadata or remote when created. Replace `Pretty-Slick` with
-the actual owner after a remote is established; visibility and authentication are not assumed.
+The configured Git remote is `https://github.com/Pretty-Slick/skills.git`; the commands below use that
+source. Repository visibility and your authentication are not assumed. Use the local checkout form
+when remote access is unavailable.
 
 ```bash
 # Browse the collection, then choose what to install.
-npx skills add 'Pretty-Slick/ps-skills'
+npx skills add 'Pretty-Slick/skills'
 
 # Install the entire collection for both agents in the current project.
-npx skills add 'Pretty-Slick/ps-skills' \
+npx skills add 'Pretty-Slick/skills' \
   --skill '*' --agent codex claude-code
 
 # Install one skill.
-npx skills add 'Pretty-Slick/ps-skills' \
+npx skills add 'Pretty-Slick/skills' \
   --skill typescript-style
 
 # Install globally; select the skills and agents interactively.
-npx skills add 'Pretty-Slick/ps-skills' --global
+npx skills add 'Pretty-Slick/skills' --global
 
 # Preview discovery without installing.
-npx skills add 'Pretty-Slick/ps-skills' --list
+npx skills add 'Pretty-Slick/skills' --list
 
-# Use a local checkout before a remote exists (replace the path).
+# Use a local checkout without remote access (replace the path).
 npx skills add /absolute/path/to/ps-skills \
   --skill '*' --agent codex claude-code
 ```
@@ -109,7 +133,7 @@ work. These source formats and flags are documented in the
 [installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add).
 
 ```bash
-npx skills add 'git@github.com:Pretty-Slick/ps-skills.git' \
+npx skills add 'git@github.com:Pretty-Slick/skills.git' \
   --skill '*' --agent codex claude-code
 ```
 
@@ -197,8 +221,10 @@ companion skills in the same request when required.
 | Payload CMS with React admin | clean-code, typescript-style, react-style                             |
 | Standalone PHP               | clean-code, php-style                                                 |
 | Laravel application          | clean-code, php-style, laravel-style                                  |
+| Laravel with Tailwind (including Livewire/Blade) | clean-code, php-style, laravel-style, typescript-style |
 | Laravel with React           | clean-code, php-style, laravel-style, typescript-style, react-style   |
 | WordPress plugin             | clean-code, php-style, wordpress-style                                |
+| WordPress with Tailwind templates | clean-code, php-style, wordpress-style, typescript-style |
 | WordPress with React blocks  | clean-code, php-style, wordpress-style, typescript-style, react-style |
 
 Resolve conflicts in this order:
@@ -225,6 +251,7 @@ Pretty Slick skills:
 
 - All code: clean-code.
 - JavaScript, TypeScript, JSX, TSX: typescript-style.
+- Tailwind tooling in any framework, including Blade/PHP templates: also typescript-style.
 - React and React frameworks: also react-style.
 - PHP: php-style.
 - Laravel, Livewire, Filament: also laravel-style.
@@ -239,6 +266,9 @@ Inspect existing tooling before changing it, retain approved alternatives, keep 
 run the relevant lint, formatting, type, analysis, and test commands. Report checks actually run.
 Extract Services only for a justified cohesive capability. In Laravel, use the installed laravel-style
 Action conventions for meaningful operations; preserve existing APIs and avoid unrelated restructuring.
+Use Laravel Boost whenever installed and available; follow laravel-style for discovery, compatible
+development-only setup, and fallback when unavailable. Tailwind projects require the official Prettier
+sorter, with the correct stylesheet/config, plugin order, and verified parser integration.
 ```
 
 Claude Code projects can place equivalent instructions in `CLAUDE.md`; do not assume every agent
@@ -258,7 +288,7 @@ bun run check
 The full check runs repository lint and formatting checks, then:
 
 - `bun run validate`: parses YAML, validates all six names against their directories and specification
-  constraints, checks local references and supporting files, lints preferred/discouraged TS/React
+  constraints, checks README/skill references, supporting files, and shared template defaults, lints preferred/discouraged TS/React
   examples, exercises individual rule violations and runtime exceptions, checks Prettier settings and
   fix convergence, and strictly type-checks the preferred TS and React examples. If PHP is available,
   it also syntax-checks all PHP examples in the skills and their references (including architectural
@@ -279,9 +309,10 @@ that major, and TypeScript 6.0 because the tested TypeScript ESLint parser requi
 test combination, not a requirement imposed on consuming projects.
 
 The checks validate portable structure and JavaScript tooling, not real agent activation quality or
-application-specific PHP/Laravel/WordPress behaviour. Run the relevant application tooling when using
-those skills. Remote/private authentication is documented but cannot be tested without an actual
-remote. Installation paths and CLI documentation were checked on 10 December 2026; consult the linked
+application-specific PHP/Laravel/WordPress behaviour or Blade/PHP parser integration. Run the relevant
+application tooling when using those skills. Local discovery and installation are tested; access to
+the configured remote and private-repository authentication are not verified by this suite.
+Installation paths and CLI documentation were checked on 10 December 2026; consult the linked
 upstream references when updating.
 
 For intentional repository formatting changes use `bun run format`; for normal work target changed

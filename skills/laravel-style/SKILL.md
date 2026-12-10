@@ -6,8 +6,10 @@ description: Apply Pretty Slick's Laravel Boost workflow, Action pattern, Servic
 # Laravel Style
 
 Follow explicit user instructions, project requirements, and installed framework/runtime contracts.
-Recommended companions: `clean-code` and `php-style`; install and activate them separately. Add the
-TypeScript/React skills for those frontends.
+Recommended companions: `clean-code` and `php-style`; install them separately. Loading this skill does
+not load companions; an agent may select installed companions independently when they match the task.
+Add `typescript-style` for JS/TS or Tailwind tooling, including Blade/Livewire projects without a JS
+frontend, and `react-style` for React frontends.
 
 ## Laravel Boost
 
@@ -68,10 +70,9 @@ php artisan boost:install
 Use Boost for framework knowledge, version-specific documentation, application context, package
 implementation guidance, and development/debugging tools. Continue using Pretty Slick skills for code
 style, logical whitespace, naming, development practices, Action/Service architecture, and abstraction
-and responsibility boundaries. Boost does not replace these standards: retain the flat `app/Actions`
-directory, verb-led names without an `Action` suffix, public `handle()` entry point, payload-first
-signatures, and justified Service boundaries described below. Resolve conflicts using the user,
-project, and runtime precedence established above; explain necessary exceptions.
+and responsibility boundaries. Apply the Action and Service conventions below alongside Boost's
+guidance. Resolve conflicts using the user, project, and runtime precedence established above;
+explain necessary exceptions.
 
 ## Implementation
 
@@ -117,8 +118,6 @@ tickets, or publishing a menu. Do not extract an Action for every trivial create
 - Actions may compose independently meaningful Actions and use Services for justified capabilities.
   Keep orchestration in the Action responsible for the overall operation. Avoid forwarding Actions,
   one Action per internal step, deep chains, circular dependencies, and unnecessary Action interfaces.
-- Use database transactions for atomic operations. Keep external side effects out of retryable
-  transactions unless safe to repeat; consider after-commit work and idempotency where needed.
 
 Preferred — an extracted operation with a predictable payload-first signature:
 
@@ -214,12 +213,14 @@ when project conventions conflict, and avoid unrelated architectural changes.
 ## Tooling and verification
 
 Ensure compatible `laravel/pint` is installed/configured; preserve the project's chosen preset and
-exclusions. For Tailwind projects, including Livewire/Blade, ensure compatible official Prettier
-Tailwind sorting is configured with the correct v3 config or v4 stylesheet and an appropriate template
-parser. Use `typescript-style`'s tooling guidance when available; verify the actual parser/sorter
-integration and preserve existing PHP/Blade formatting rather than assuming plain HTML support.
-Ensure `phpstan/phpstan` with `larastan/larastan` is available where compatible with the
+exclusions. Ensure `phpstan/phpstan` with `larastan/larastan` is available where compatible with the
 installed Laravel/PHP versions, retaining equivalent analysis already configured. Use the existing
 Pest or PHPUnit framework and project Composer scripts. Run Pint in check mode (`--test`), static
 analysis, and relevant tests. For changed data access, verify authorisation, validation, transaction
 boundaries, and query behaviour. Do not update unrelated dependencies or reformat the entire project.
+
+For Tailwind projects, including Livewire/Blade, install a compatible `prettier-plugin-tailwindcss` as
+a development dependency, load it last, and configure the actual v3 config or v4 stylesheet. Use
+`typescript-style`'s detailed setup when available; independently verify parser/sorter integration,
+custom utilities, and affected-file formatting. Preserve Pint/PHP and Blade formatting; do not assume
+plain HTML support or install the sorter in projects without Tailwind.

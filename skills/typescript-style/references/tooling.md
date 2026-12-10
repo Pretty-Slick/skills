@@ -1,8 +1,10 @@
 # JavaScript and TypeScript tooling
 
 Read this when adding missing tools or extending project configuration. Inspect the package manager,
-Node/runtime versions, framework presets, and existing rules/ignores first. Preserve an approved
-alternative such as Biome; ask before replacing it or introducing competing tooling.
+Node/runtime versions, framework presets, and existing rules/ignores first. Preserve approved
+alternatives such as Biome; ask before replacing them. Tailwind projects still need the official
+Prettier sorter: integrate a scoped sorting step without competing formatting rules. If that cannot
+coexist with the existing workflow, explain the conflict and ask before replacing the toolchain.
 
 ## Dependencies and versions
 
@@ -28,7 +30,8 @@ everywhere by default. Apply TypeScript rules only to TS-family files and React 
 React files. Configure framework processors for non-JS file types separately.
 
 Copy or merge [prettier.config.json](../assets/prettier.config.json) into a supported Prettier config
-filename, such as `.prettierrc.json`. Prettier handles layout; `eslint-config-prettier/flat` disables
+filename, such as `.prettierrc.json`; the asset filename itself is not auto-discovered by Prettier.
+Prettier handles layout; `eslint-config-prettier/flat` disables
 competing rules. Keep the explicit statement-padding rules after it: Prettier preserves logical blank
 lines but does not create them. Avoid adding stylistic rules for indentation, quotes, commas, or
 semicolon layout on top of Prettier. Check convergence by formatting, lint-fixing, formatting again,

@@ -8,7 +8,8 @@ description: Apply Pretty Slick's modern PHP readability, typing, formatting, an
 User instructions, project-specific requirements, and runtime compatibility take precedence. Use
 framework standards ahead of these defaults: Laravel conventions for Laravel and WordPress Coding
 Standards for WordPress. Recommended companions: `clean-code` and the relevant framework skill;
-install and activate them separately.
+install them separately. Loading this skill does not load companions; an agent may select installed
+companions independently when they match the task.
 
 ## Implementation
 
@@ -30,7 +31,7 @@ install and activate them separately.
   Avoid forwarding Services/repositories, speculative interfaces, and extraction for line count.
   Keep framework-specific Action locations and entry points in their framework conventions.
 
-Preferred — typed dependencies, guard clause, and logical whitespace (PHP 8.1+):
+Preferred — typed properties, guard clauses, and logical whitespace (PHP 8.1+):
 
 ```php
 <?php
