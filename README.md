@@ -10,14 +10,14 @@ guarantee that an agent activates it for every task.
 
 ## Available skills
 
-| Skill                                                | Applies to                  | Guidance                                                                               |
-| ---------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------- |
-| [clean-code](skills/clean-code/SKILL.md)             | Any language                | Readability, logical whitespace, Service extraction, cohesive architectural boundaries |
-| [typescript-style](skills/typescript-style/SKILL.md) | JS/TS and Tailwind tooling in any framework | Arrows, type aliases, control flow, ESLint/Prettier and Tailwind sorting              |
-| [react-style](skills/react-style/SKILL.md)           | React and React frameworks  | Functional components, props, hooks, state, accessibility, framework tooling           |
-| [php-style](skills/php-style/SKILL.md)               | PHP                         | Compatible modern syntax, typing, PSR-12 defaults, formatting and static analysis      |
-| [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament | Laravel Boost, Actions, Service boundaries, Eloquent, Pint and Larastan                |
-| [wordpress-style](skills/wordpress-style/SKILL.md)   | WordPress and WooCommerce   | WPCS, hooks, input/output security, capabilities, SQL and HPOS                         |
+| Skill                                                | Applies to                                  | Guidance                                                                               |
+| ---------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [clean-code](skills/clean-code/SKILL.md)             | Any language                                | Readability, logical whitespace, Service extraction, cohesive architectural boundaries |
+| [typescript-style](skills/typescript-style/SKILL.md) | JS/TS and Tailwind tooling in any framework | Arrows, type aliases, control flow, ESLint/Prettier and Tailwind sorting               |
+| [react-style](skills/react-style/SKILL.md)           | React and React frameworks                  | Functional components, props, hooks, state, accessibility, framework tooling           |
+| [php-style](skills/php-style/SKILL.md)               | PHP                                         | Compatible modern syntax, typing, PSR-12 defaults, formatting and static analysis      |
+| [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament                 | Laravel Boost, Actions, Service boundaries, Eloquent, Pint and Larastan                |
+| [wordpress-style](skills/wordpress-style/SKILL.md)   | WordPress and WooCommerce                   | WPCS, hooks, input/output security, capabilities, SQL and HPOS                         |
 
 Loading a skill does not install or load its companions. Agents may select any installed companion
 independently when its description matches the task. Short shared summaries are intentional so each
@@ -74,10 +74,10 @@ an existing toolchain if coexistence is not possible.
 Merge templates into existing project configuration, preserving framework presets, ignores, plugins,
 and approved overrides. For new configurations, use a filename the tool actually discovers:
 
-| Source template | Destination / required adaptation |
-| --- | --- |
-| [ESLint](skills/typescript-style/assets/eslint.config.mjs) | `eslint.config.mjs`; adapt file scopes, runtime globals, and framework rules |
-| [Prettier](skills/typescript-style/assets/prettier.config.json) | `.prettierrc.json` for projects without Tailwind |
+| Source template                                                                   | Destination / required adaptation                                                                   |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [ESLint](skills/typescript-style/assets/eslint.config.mjs)                        | `eslint.config.mjs`; adapt file scopes, runtime globals, and framework rules                        |
+| [Prettier](skills/typescript-style/assets/prettier.config.json)                   | `.prettierrc.json` for projects without Tailwind                                                    |
 | [Tailwind Prettier](skills/typescript-style/assets/prettier.tailwind.config.json) | `.prettierrc.json` for Tailwind projects; configure the real v4 stylesheet or resolve the v3 config |
 
 Both Prettier templates share the same formatting defaults. The Tailwind template adds the official
@@ -214,18 +214,18 @@ companion skills in the same request when required.
 
 ## Recommended combinations
 
-| Project                      | Skills                                                                |
-| ---------------------------- | --------------------------------------------------------------------- |
-| TypeScript CLI               | clean-code, typescript-style                                          |
-| React application            | clean-code, typescript-style, react-style                             |
-| Payload CMS with React admin | clean-code, typescript-style, react-style                             |
-| Standalone PHP               | clean-code, php-style                                                 |
-| Laravel application          | clean-code, php-style, laravel-style                                  |
-| Laravel with Tailwind (including Livewire/Blade) | clean-code, php-style, laravel-style, typescript-style |
-| Laravel with React           | clean-code, php-style, laravel-style, typescript-style, react-style   |
-| WordPress plugin             | clean-code, php-style, wordpress-style                                |
-| WordPress with Tailwind templates | clean-code, php-style, wordpress-style, typescript-style |
-| WordPress with React blocks  | clean-code, php-style, wordpress-style, typescript-style, react-style |
+| Project                                          | Skills                                                                |
+| ------------------------------------------------ | --------------------------------------------------------------------- |
+| TypeScript CLI                                   | clean-code, typescript-style                                          |
+| React application                                | clean-code, typescript-style, react-style                             |
+| Payload CMS with React admin                     | clean-code, typescript-style, react-style                             |
+| Standalone PHP                                   | clean-code, php-style                                                 |
+| Laravel application                              | clean-code, php-style, laravel-style                                  |
+| Laravel with Tailwind (including Livewire/Blade) | clean-code, php-style, laravel-style, typescript-style                |
+| Laravel with React                               | clean-code, php-style, laravel-style, typescript-style, react-style   |
+| WordPress plugin                                 | clean-code, php-style, wordpress-style                                |
+| WordPress with Tailwind templates                | clean-code, php-style, wordpress-style, typescript-style              |
+| WordPress with React blocks                      | clean-code, php-style, wordpress-style, typescript-style, react-style |
 
 Resolve conflicts in this order:
 

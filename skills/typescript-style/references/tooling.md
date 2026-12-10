@@ -8,16 +8,20 @@ coexist with the existing workflow, explain the conflict and ask before replacin
 
 ## Dependencies and versions
 
-For a new Bun project, install compatible development dependencies:
+For a new Bun project, select compatible development dependency ranges before installing. This
+example uses the repository's tested toolchain (including the React plugin's supported ESLint major):
 
 ```bash
-bun add -D eslint @eslint/js typescript typescript-eslint \
-  @stylistic/eslint-plugin prettier eslint-config-prettier
+bun add -D 'eslint@^9.39.5' '@eslint/js@^9.39.5' \
+  'typescript@~6.0.3' 'typescript-eslint@^8.75.0' \
+  '@stylistic/eslint-plugin@^6.1.0' 'prettier@^3.10.2' \
+  'eslint-config-prettier@^10.2.0'
 ```
 
-Use the project's existing manager elsewhere. Check package engine/peer ranges before selecting
-versions; do not assume the latest major works with framework plugins. The repository's lockfile and
-validation command record a tested combination. The template uses flat config and ESM (`.mjs`), and
+Use the project's existing manager elsewhere. These ranges are an example, not a requirement to
+downgrade existing projects. Check package engine/peer ranges before selecting or updating versions;
+do not assume the latest major works with the parser or framework plugins. The repository's lockfile
+and validation command record the exact tested combination. The template uses flat config and ESM (`.mjs`), and
 requires no type-aware parser service. Enable type-aware rules only after configuring the actual
 project's TypeScript service/tsconfig.
 

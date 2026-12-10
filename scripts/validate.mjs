@@ -51,6 +51,30 @@ const walk = async (directory) => {
   return files.flat();
 };
 
+const referenceTargets = async (file, content, boundary) => {
+  const targets = [];
+
+  for (const match of content.matchAll(/\]\(([^)]+)\)/gu)) {
+    const href = match[1];
+
+    if (/^(?:https?:|#)/u.test(href)) {
+      continue;
+    }
+
+    const target = path.resolve(path.dirname(file), href.split('#')[0]);
+
+    assert.ok(
+      target.startsWith(`${path.resolve(boundary)}${path.sep}`),
+      `${path.relative(root, file)}: non-portable link ${href}`,
+    );
+
+    await readFile(target);
+    targets.push(target);
+  }
+
+  return targets;
+};
+
 for (const name of skillNames) {
   const directory = path.join(skillRoot, name);
   const source = await readFile(path.join(directory, 'SKILL.md'), 'utf8');
@@ -94,17 +118,7 @@ for (const name of skillNames) {
 
     markdownDocuments.set(path.relative(skillRoot, file), content);
 
-    for (const match of content.matchAll(/\]\(([^)]+)\)/gu)) {
-      const href = match[1];
-
-      if (/^(?:https?:|#)/u.test(href)) {
-        continue;
-      }
-
-      const target = path.resolve(path.dirname(file), href.split('#')[0]);
-
-      assert.ok(target.startsWith(`${directory}${path.sep}`), `${name}: non-portable link ${href}`);
-      await readFile(target);
+    for (const target of await referenceTargets(file, content, directory)) {
       linkedFiles.add(target);
     }
   }
@@ -117,6 +131,11 @@ for (const name of skillNames) {
 }
 
 console.log('PASS: six skill frontmatters, names, specification fields, and portable references');
+
+const readmePath = path.join(root, 'README.md');
+
+await referenceTargets(readmePath, await readFile(readmePath, 'utf8'), root);
+console.log('PASS: README local skill, reference, template, and license links');
 
 const reactFiles = ['**/*.{jsx,tsx}'];
 const eslint = new ESLint({
@@ -269,6 +288,33 @@ console.log(
 const prettierOptions = JSON.parse(
   await readFile(path.join(skillRoot, 'typescript-style/assets/prettier.config.json'), 'utf8'),
 );
+const tailwindOptions = JSON.parse(
+  await readFile(
+    path.join(skillRoot, 'typescript-style/assets/prettier.tailwind.config.json'),
+    'utf8',
+  ),
+);
+const repositoryOptions = JSON.parse(await readFile(path.join(root, '.prettierrc.json'), 'utf8'));
+const { plugins, ...tailwindDefaults } = tailwindOptions;
+const { proseWrap, embeddedLanguageFormatting, ...repositoryDefaults } = repositoryOptions;
+
+assert.deepEqual(
+  tailwindDefaults,
+  prettierOptions,
+  'Prettier templates must share formatting defaults',
+);
+
+assert.deepEqual(
+  repositoryDefaults,
+  prettierOptions,
+  'Repository formatting must match template defaults',
+);
+
+assert.deepEqual(plugins, ['prettier-plugin-tailwindcss']);
+assert.equal(proseWrap, 'preserve');
+assert.equal(embeddedLanguageFormatting, 'off');
+console.log('PASS: generic, Tailwind, and repository Prettier defaults agree');
+
 const unformatted = 'export const value=x=>({name:"example",items:[x,2,3]})';
 const formatted = await prettier.format(unformatted, { ...prettierOptions, parser: 'typescript' });
 
