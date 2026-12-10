@@ -1,6 +1,6 @@
 ---
 name: typescript-style
-description: Apply Pretty Slick's JavaScript and TypeScript conventions and tooling when writing, modifying, reviewing, or refactoring JS, TS, JSX, or TSX code.
+description: Apply Pretty Slick's JavaScript and TypeScript conventions when writing, reviewing, or refactoring JS, TS, JSX, or TSX, and configure Prettier with automatic Tailwind CSS class sorting across frameworks.
 ---
 
 # TypeScript Style
@@ -92,6 +92,37 @@ network or installation restrictions.
 Read [the tooling reference](references/tooling.md) when configuring or extending tools. Adapt the
 [ESLint flat config](assets/eslint.config.mjs) and [Prettier config](assets/prettier.config.json) to the
 installed versions. Templates are starting points, not replacements for project configuration.
+
+## Tailwind CSS class sorting
+
+Whenever a project uses Tailwind CSS, ensure the official `prettier-plugin-tailwindcss` is installed
+as a development dependency and configured to sort classes automatically in Tailwind's recommended
+order. Apply this across frameworks, including Laravel, Livewire, Blade, React, Next.js, Payload CMS,
+and WordPress; it is not limited to JavaScript files. Do not install the plugin in consuming projects
+that do not use Tailwind.
+
+- Before configuring Prettier, inspect `package.json` (including workspace packages), lockfiles, actual
+  Tailwind/Prettier versions, existing Tailwind styles/configuration, and Prettier options/plugins.
+  Check whether the sorter is already installed and active; preserve other formatting requirements.
+- Install a compatible plugin version with the existing package manager if missing; for Bun use
+  `bun add -D prettier-plugin-tailwindcss`. Verify runtime and peer requirements before selecting it.
+- Merge the [Tailwind Prettier template](assets/prettier.tailwind.config.json) into the existing
+  configuration. Preserve all other plugins/options and load `prettier-plugin-tailwindcss` **last**.
+- For Tailwind v4, set `tailwindStylesheet` to the actual Tailwind entry stylesheet. For v3, ensure
+  the plugin resolves the project's Tailwind config, setting `tailwindConfig` where necessary.
+  Discover the paths; do not assume a project layout. Paths are relative to the Prettier config.
+- Set `tailwindFunctions` only for class-building helpers actually used, e.g. `clsx`, `cn`, `cva`,
+  or `twMerge`. Let the official plugin determine ordering, including configured custom utilities;
+  do not impose a separate manual or lint-based class order.
+- Ensure an appropriate Prettier parser/template plugin exists for each affected file type. Verify
+  that its installed version actually interoperates with the sorter; preserve framework-specific
+  formatting rather than treating Blade or PHP templates as plain HTML.
+- Read [the Tailwind tooling reference](references/tailwind.md) for version-specific setup and
+  validation. Confirm Prettier loads, built-in/custom utilities sort, configured helpers sort, and
+  other plugins still work. Run Prettier on affected files and check the result; do not reformat
+  unrelated files without explicit approval. Report parser/plugin coverage limitations accurately.
+
+## Verification
 
 Run linting, formatting checks, and type checking for affected files/project after changes. Fix
 changed files only; never automatically reformat unrelated files. Report unavailable or failing checks

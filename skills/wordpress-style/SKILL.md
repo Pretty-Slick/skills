@@ -77,5 +77,8 @@ Ensure compatible `squizlabs/php_codesniffer`, `wp-coding-standards/wpcs`, and t
 installer (`dealerdirect/phpcodesniffer-composer-installer`) are available when needed. Respect Composer
 plugin approval requirements. Extend the project's PHPCS ruleset, paths, exclusions, prefixes, and text
 domain; retain equivalent tooling and project-specific exceptions. Run PHPCS and relevant project
-tests for affected files. Review nonces, capabilities, validation, escaping, SQL, hook cost, and HPOS
+tests for affected files. If Tailwind is used, ensure compatible official Prettier Tailwind sorting;
+use `typescript-style`'s setup guidance when available, with the correct v3 config/v4 stylesheet and
+appropriate parsers for JS and PHP-containing templates. Verify actual sorting support and preserve
+WordPress formatting rather than forcing plain HTML parsing. Review nonces, capabilities, validation, escaping, SQL, hook cost, and HPOS
 behaviour manually where automated checks cannot prove correctness.

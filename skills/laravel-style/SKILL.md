@@ -214,7 +214,11 @@ when project conventions conflict, and avoid unrelated architectural changes.
 ## Tooling and verification
 
 Ensure compatible `laravel/pint` is installed/configured; preserve the project's chosen preset and
-exclusions. Ensure `phpstan/phpstan` with `larastan/larastan` is available where compatible with the
+exclusions. For Tailwind projects, including Livewire/Blade, ensure compatible official Prettier
+Tailwind sorting is configured with the correct v3 config or v4 stylesheet and an appropriate template
+parser. Use `typescript-style`'s tooling guidance when available; verify the actual parser/sorter
+integration and preserve existing PHP/Blade formatting rather than assuming plain HTML support.
+Ensure `phpstan/phpstan` with `larastan/larastan` is available where compatible with the
 installed Laravel/PHP versions, retaining equivalent analysis already configured. Use the existing
 Pest or PHPUnit framework and project Composer scripts. Run Pint in check mode (`--test`), static
 analysis, and relevant tests. For changed data access, verify authorisation, validation, transaction

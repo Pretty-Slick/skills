@@ -75,4 +75,10 @@ Where not supplied, use compatible `eslint-plugin-react`, `eslint-plugin-react-h
 runtime. Enable arrow component declarations and disable `react/prop-types` for typed props only.
 Use `typescript-style` for ESLint/Prettier setup when available; independently ensure equivalent
 linting, formatting, and type checking for changed React files. Preserve approved tooling alternatives.
+For Tailwind projects (including Next.js and Payload CMS), apply `typescript-style`'s Tailwind sorting
+requirement: install a compatible `prettier-plugin-tailwindcss` as a development dependency, preserve
+other Prettier options/plugins, and load the sorter last. Configure the actual v4 entry stylesheet or
+v3 config path and the class-building helpers used by the project. If that skill is unavailable,
+follow the official plugin documentation and verify sorting, custom utilities, and plugin compatibility
+on affected files. Do not install it for projects without Tailwind.
 Run relevant component/interaction tests and manually review accessible behaviour when affected.

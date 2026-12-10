@@ -56,6 +56,14 @@ and agent instructions. If unavailable, use existing tools and version-specific 
 provides framework/application context; Pretty Slick's styling and Action/Service conventions continue
 to apply.
 
+Tailwind projects also require the official `prettier-plugin-tailwindcss` development dependency,
+loaded last while preserving existing Prettier plugins/options. The
+[Tailwind Prettier template](skills/typescript-style/assets/prettier.tailwind.config.json) and
+[setup reference](skills/typescript-style/references/tailwind.md) cover v4 entry stylesheets, v3
+configuration paths, relevant class-building functions, and parser/plugin compatibility across
+frameworks. Keep the generic template for projects without Tailwind; verify actual sorting support
+for Blade/PHP templates while retaining framework formatting.
+
 ## Compatible agents
 
 The collection uses portable frontmatter and Markdown without agent-specific execution hooks.
@@ -259,6 +267,11 @@ The full check runs repository lint and formatting checks, then:
   into temporary Codex/Claude Code project directories, compare supporting files, test removal, and
   install one skill with the default symlink method. It cleans up its temporary directories and
   isolates CLI state/preferences. It never installs globally.
+- `bun run validate:tailwind`: uses temporary Tailwind v3/v4 projects to test the conditional template,
+  relative config/stylesheet paths, HTML/TSX/CSS sorting, custom utilities, `clsx`/`cn`/`cva`/`twMerge`,
+  compatibility with the import-organising Prettier plugin, lint/format stability, and file-targeted CLI
+  formatting. It verifies that an unrelated file stays untouched. These are validation dependencies;
+  the repository's own Prettier configuration does not enable Tailwind sorting.
 
 The locked validation toolchain uses ESLint 9 because the tested React plugin declares support through
 that major, and TypeScript 6.0 because the tested TypeScript ESLint parser requires a version below

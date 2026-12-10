@@ -34,6 +34,12 @@ lines but does not create them. Avoid adding stylistic rules for indentation, qu
 semicolon layout on top of Prettier. Check convergence by formatting, lint-fixing, formatting again,
 then confirming both tools pass without further edits.
 
+For Tailwind projects, use [prettier.tailwind.config.json](../assets/prettier.tailwind.config.json)
+instead of the generic starting template, merging existing options/plugins and keeping the official
+Tailwind sorter last. Read [the Tailwind setup workflow](tailwind.md) for installed-version checks,
+v3/v4 config paths, class-building functions, parser compatibility, and validation. Do not add the
+Tailwind plugin to consuming projects without Tailwind CSS.
+
 The ESLint template enforces types, arrows, imports, guards, braced loops, variable use, and common
 padding boundaries. It cannot infer responsibilities, whether an abstraction is justified, which
 function should be exported, or every runtime constraint. Review those decisions manually.
