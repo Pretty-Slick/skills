@@ -25,6 +25,10 @@ install and activate them separately.
   abstractions, and dependencies. Name classes and methods after their responsibility.
 - Group related statements and use blank lines between validation, preparation, execution, and return.
   Preserve behaviour during style refactors and keep edits relevant to the task.
+- Extract Services for a cohesive capability justified by concrete reuse, independent complexity,
+  integration, or a distinct responsibility; one public method is valid when it earns that boundary.
+  Avoid forwarding Services/repositories, speculative interfaces, and extraction for line count.
+  Keep framework-specific Action locations and entry points in their framework conventions.
 
 Preferred — typed dependencies, guard clause, and logical whitespace (PHP 8.1+):
 
@@ -33,25 +37,32 @@ Preferred — typed dependencies, guard clause, and logical whitespace (PHP 8.1+
 
 declare(strict_types=1);
 
-namespace PrettySlick\Accounts;
+namespace PrettySlick\Inventory;
 
+use InvalidArgumentException;
 use RuntimeException;
 
-final class UserService
+final class InventoryItem
 {
-    public function __construct(private readonly UserRepository $users)
-    {
+    public function __construct(
+        public readonly string $sku,
+        private int $availableQuantity,
+    ) {
     }
 
-    public function find(int $id): User
+    public function reserve(int $quantity): int
     {
-        $user = $this->users->find($id);
-
-        if ($user === null) {
-            throw new RuntimeException('User not found.');
+        if ($quantity <= 0) {
+            throw new InvalidArgumentException('Quantity must be positive.');
         }
 
-        return $user;
+        if ($quantity > $this->availableQuantity) {
+            throw new RuntimeException('Insufficient stock.');
+        }
+
+        $this->availableQuantity -= $quantity;
+
+        return $this->availableQuantity;
     }
 }
 ```
@@ -59,13 +70,17 @@ final class UserService
 Avoid — untyped code, redundant `else`, and nesting:
 
 ```php
-public function find($id)
+public function reserve($quantity)
 {
-    $user = $this->users->find($id);
-    if ($user !== null) {
-        return $user;
+    if ($quantity > 0) {
+        if ($quantity <= $this->availableQuantity) {
+            $this->availableQuantity -= $quantity;
+            return $this->availableQuantity;
+        } else {
+            throw new RuntimeException('Insufficient stock.');
+        }
     } else {
-        throw new RuntimeException('User not found.');
+        throw new InvalidArgumentException('Quantity must be positive.');
     }
 }
 ```

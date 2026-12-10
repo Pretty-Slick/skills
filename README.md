@@ -10,17 +10,44 @@ guarantee that an agent activates it for every task.
 
 ## Available skills
 
-| Skill                                                | Applies to                  | Guidance                                                                              |
-| ---------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------- |
-| [clean-code](skills/clean-code/SKILL.md)             | Any language                | Simple implementations, naming, guard clauses, logical whitespace, scoped refactoring |
-| [typescript-style](skills/typescript-style/SKILL.md) | JS, TS, JSX, TSX            | Arrows, type aliases, control flow, ESLint and Prettier templates                     |
-| [react-style](skills/react-style/SKILL.md)           | React and React frameworks  | Functional components, props, hooks, state, accessibility, framework tooling          |
-| [php-style](skills/php-style/SKILL.md)               | PHP                         | Compatible modern syntax, typing, PSR-12 defaults, formatting and static analysis     |
-| [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament | Native framework patterns, validation, authorisation, Eloquent, Pint and Larastan     |
-| [wordpress-style](skills/wordpress-style/SKILL.md)   | WordPress and WooCommerce   | WPCS, hooks, input/output security, capabilities, SQL and HPOS                        |
+| Skill                                                | Applies to                  | Guidance                                                                               |
+| ---------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------- |
+| [clean-code](skills/clean-code/SKILL.md)             | Any language                | Readability, logical whitespace, Service extraction, cohesive architectural boundaries |
+| [typescript-style](skills/typescript-style/SKILL.md) | JS, TS, JSX, TSX            | Arrows, type aliases, control flow, ESLint and Prettier templates                      |
+| [react-style](skills/react-style/SKILL.md)           | React and React frameworks  | Functional components, props, hooks, state, accessibility, framework tooling           |
+| [php-style](skills/php-style/SKILL.md)               | PHP                         | Compatible modern syntax, typing, PSR-12 defaults, formatting and static analysis      |
+| [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament | Actions, Service boundaries, validation, authorisation, Eloquent, Pint and Larastan    |
+| [wordpress-style](skills/wordpress-style/SKILL.md)   | WordPress and WooCommerce   | WPCS, hooks, input/output security, capabilities, SQL and HPOS                         |
 
 Skills recommend companions but do not install or activate them automatically. Essential requirements
 remain in each skill so an individual installation is useful.
+
+## Actions and Services
+
+Across languages, extract a Service for a cohesive capability justified by concrete reuse, substantial
+complexity, external integration, or a responsibility worth maintaining/testing independently. A
+one-method Service is valid when it earns that boundary. Keep simple operations in their appropriate
+class, function, or module; avoid catch-all Services, speculative interfaces, and forwarding
+Service/repository layers around existing data APIs. These principles live in
+[clean-code](skills/clean-code/SKILL.md), with essential guidance in each relevant skill.
+
+For Laravel, prefer Actions for meaningful application operations. New Actions live directly in a
+flat `app/Actions` directory under `App\Actions`, use descriptive verb-led names without an `Action`
+suffix, and expose a public `handle()`. Put `array $data` or a justified DTO payload first, followed by
+contextual models, additional required inputs, and optional inputs. Inject dependencies through the
+constructor; do not add payloads when a model alone is sufficient.
+
+Laravel Services live in `app/Services` and provide capabilities with descriptive methods. For
+example, `ProcessPayment` orchestrates the use case while `StripeService` handles the integration.
+Controllers retain HTTP input/output, Form Requests validation, and policies authorisation. Both
+Actions and Services must earn their boundary; simple Eloquent operations need no extra layer. See
+[laravel-style](skills/laravel-style/SKILL.md) and its
+[implementation examples](skills/laravel-style/references/actions-and-services.md).
+
+Apply new conventions within the scope of the task. Inspect existing architecture, preserve public
+APIs and behaviour, update all callers for intentional signature changes, and explain necessary
+exceptions. Do not move existing nested Actions during unrelated work or restructure an application
+without explicit approval. Laravel Action directories and entry points do not apply to other frameworks.
 
 ## Compatible agents
 
@@ -138,6 +165,7 @@ clear, especially when combining skills:
 - “Use clean-code and typescript-style to refactor this CLI command without changing behaviour.”
 - “Use react-style and typescript-style to add this accessible form using our existing UI components.”
 - “Use php-style and laravel-style to add validation and policy checks to this endpoint.”
+- “Use laravel-style to implement a booking operation with an Action and justify any Service boundary.”
 - “Use wordpress-style to review this WooCommerce integration for capabilities, escaping, and HPOS.”
 
 Codex CLI supports explicit `$typescript-style` invocation; Claude Code supports `/typescript-style`.
@@ -194,6 +222,8 @@ User instructions and project requirements come first, followed by runtime/frame
 framework skills, language skills, and clean-code. Preserve behaviour during stylistic refactoring.
 Inspect existing tooling before changing it, retain approved alternatives, keep edits scoped, and
 run the relevant lint, formatting, type, analysis, and test commands. Report checks actually run.
+Extract Services only for a justified cohesive capability. In Laravel, use the installed laravel-style
+Action conventions for meaningful operations; preserve existing APIs and avoid unrelated restructuring.
 ```
 
 Claude Code projects can place equivalent instructions in `CLAUDE.md`; do not assume every agent
@@ -216,7 +246,8 @@ The full check runs repository lint and formatting checks, then:
   constraints, checks local references and supporting files, lints preferred/discouraged TS/React
   examples, exercises individual rule violations and runtime exceptions, checks Prettier settings and
   fix convergence, and strictly type-checks the preferred TS and React examples. If PHP is available,
-  it also syntax-checks the preferred PHP/Laravel/WordPress examples; otherwise it reports a skip.
+  it also syntax-checks all PHP examples in the skills and their references (including architectural
+  counterexamples, which may be syntactically valid); otherwise it reports a skip.
 - `bun run validate:install`: uses the locked Skills CLI to discover the collection, copy all six skills
   into temporary Codex/Claude Code project directories, compare supporting files, test removal, and
   install one skill with the default symlink method. It cleans up its temporary directories and

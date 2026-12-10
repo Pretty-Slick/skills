@@ -34,6 +34,7 @@ const allowedFields = new Set([
   'allowed-tools',
 ]);
 const documents = new Map();
+const markdownDocuments = new Map();
 
 assert.deepEqual(skillNames, expectedNames);
 
@@ -90,6 +91,8 @@ for (const name of skillNames) {
 
   for (const file of files.filter((item) => item.endsWith('.md'))) {
     const content = await readFile(file, 'utf8');
+
+    markdownDocuments.set(path.relative(skillRoot, file), content);
 
     for (const match of content.matchAll(/\]\(([^)]+)\)/gu)) {
       const href = match[1];
@@ -371,21 +374,37 @@ if (phpAvailable) {
   const phpDirectory = await mkdtemp(path.join(tmpdir(), 'ps-skills-php-'));
 
   try {
-    for (const name of ['php-style', 'laravel-style', 'wordpress-style']) {
-      const [, example] = documents.get(name).match(/```php\n([\s\S]*?)\n```/u);
-      const source = example.startsWith('<?php')
-        ? example
-        : `<?php\nclass ExampleController {\n${example}\n}\n`;
-      const target = path.join(phpDirectory, `${name}.php`);
+    let exampleCount = 0;
 
-      await writeFile(target, source);
-      execFileSync('php', ['-l', target], { stdio: 'pipe' });
+    for (const [file, content] of markdownDocuments) {
+      for (const [, example] of content.matchAll(/```php\n([\s\S]*?)\n```/gu)) {
+        const fragment = /^public function /u.test(example)
+          ? `class Example {\n${example}\n}\n`
+          : example;
+        const source = fragment.startsWith('<?php') ? fragment : `<?php\n${fragment}\n`;
+        const target = path.join(phpDirectory, `example-${exampleCount}.php`);
+
+        await writeFile(target, source);
+
+        try {
+          execFileSync('php', ['-l', target], { stdio: 'pipe' });
+        } catch (error) {
+          throw new Error(`${file}: PHP example ${exampleCount} failed syntax checking`, {
+            cause: error,
+          });
+        }
+
+        exampleCount += 1;
+      }
     }
+
+    assert.ok(exampleCount > 0, 'No PHP examples found to validate');
+    console.log(
+      `PASS: all ${exampleCount} PHP examples in skills and references pass syntax checks`,
+    );
   } finally {
     await rm(phpDirectory, { recursive: true, force: true });
   }
-
-  console.log('PASS: preferred PHP, Laravel, and WordPress examples pass PHP syntax checks');
 } else {
   console.log('SKIP: PHP syntax checks (php is not installed)');
 }

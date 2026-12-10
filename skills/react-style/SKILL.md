@@ -21,6 +21,10 @@ not load them automatically.
   Include correct dependencies and clean up subscriptions/timers. Never conditionally call hooks.
 - Extract a custom hook when it gives reusable stateful logic a meaningful boundary. Keep business
   logic out of presentation when useful; do not extract components or hooks merely to shorten a file.
+- Put cohesive capabilities in a function, module, or Service when concrete reuse, substantial logic,
+  or an integration justifies the boundary. One method is valid; do not introduce Services for every
+  handler or trivial state update, speculative interfaces, or forwarding layers. Keep hooks for
+  React state/lifecycle concerns and preserve the project's architectural conventions.
 - Add memoisation only for a demonstrated cost or identity requirement. Follow the project's React
   Compiler conventions where present.
 - Use semantic HTML, accessible names, associated labels, and keyboard-operable native controls.

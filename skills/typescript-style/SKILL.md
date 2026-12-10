@@ -22,6 +22,10 @@ separately when available. React work also benefits from `react-style`.
 - Use type-only imports for types. Prefer obvious inference; avoid `any` and unnecessary assertions.
   Narrow `unknown` at boundaries rather than asserting unvalidated data.
 - Prefer `const`; use `let` only for reassignment and never use `var`.
+- Extract a cohesive function, module, or Service for concrete reuse, substantial complexity, external
+  integration, or a distinct responsibility. A one-method Service can earn that boundary; avoid
+  forwarding wrappers, speculative interfaces/repositories, and a Service for every task. Follow
+  project/framework architecture without importing Laravel Action conventions into JS/TS projects.
 
 Preferred:
 

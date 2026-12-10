@@ -18,6 +18,11 @@ WordPress, and WooCommerce versions before choosing syntax/APIs. Recommended com
   operations, use guard clauses, and separate logical stages with blank lines.
 - Prefer namespaces and Composer autoloading for bespoke plugins where useful. Avoid unnecessary
   global functions; prefix unavoidable globals and use descriptive namespaced/prefixed custom hooks.
+- Extract a Service for a cohesive capability with concrete reuse, substantial independent logic, or
+  an integration boundary. One method is valid when justified; avoid catch-all or per-task Services,
+  speculative interfaces, and forwarding wrappers around WordPress/WooCommerce data APIs. Inject
+  dependencies where practical; follow the existing plugin/theme architecture rather than importing
+  Laravel Action directories or entry-point conventions.
 - Register hooks with correct signatures and priorities. Keep expensive queries and remote requests
   off frequently executed hooks; cache or defer work when appropriate, with correct invalidation.
 - Unslash WordPress request data before sanitising where applicable. Validate type, shape, allowed
