@@ -69,26 +69,26 @@ Use Node.js 22.20 or later. Run from the destination project for project-scoped 
 `--global` for availability across projects. The CLI prompts for skills and agents unless selected
 explicitly. See the [CLI overview](https://github.com/vercel-labs/skills#readme).
 
-This working folder had no Git metadata or remote when created. Replace `<repository-owner>` with
+This working folder had no Git metadata or remote when created. Replace `Pretty-Slick` with
 the actual owner after a remote is established; visibility and authentication are not assumed.
 
 ```bash
 # Browse the collection, then choose what to install.
-npx skills add '<repository-owner>/ps-skills'
+npx skills add 'Pretty-Slick/ps-skills'
 
 # Install the entire collection for both agents in the current project.
-npx skills add '<repository-owner>/ps-skills' \
+npx skills add 'Pretty-Slick/ps-skills' \
   --skill '*' --agent codex claude-code
 
 # Install one skill.
-npx skills add '<repository-owner>/ps-skills' \
+npx skills add 'Pretty-Slick/ps-skills' \
   --skill typescript-style
 
 # Install globally; select the skills and agents interactively.
-npx skills add '<repository-owner>/ps-skills' --global
+npx skills add 'Pretty-Slick/ps-skills' --global
 
 # Preview discovery without installing.
-npx skills add '<repository-owner>/ps-skills' --list
+npx skills add 'Pretty-Slick/ps-skills' --list
 
 # Use a local checkout before a remote exists (replace the path).
 npx skills add /absolute/path/to/ps-skills \
@@ -101,7 +101,7 @@ work. These source formats and flags are documented in the
 [installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add).
 
 ```bash
-npx skills add 'git@github.com:<repository-owner>/ps-skills.git' \
+npx skills add 'git@github.com:Pretty-Slick/ps-skills.git' \
   --skill '*' --agent codex claude-code
 ```
 
