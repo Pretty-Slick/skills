@@ -1,0 +1,255 @@
+# Pretty Slick — Agent Skills
+
+Reusable coding standards for Pretty Slick projects. These skills guide AI coding agents toward
+consistent, readable code while respecting each project's requirements, runtime, and framework.
+
+Each folder under `skills/` is independently installable and follows the
+[Agent Skills specification](https://agentskills.io/specification). Skills contain instructions, not
+automatic code transformations. Installing a skill does not install tooling into your applications or
+guarantee that an agent activates it for every task.
+
+## Available skills
+
+| Skill                                                | Applies to                  | Guidance                                                                              |
+| ---------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------- |
+| [clean-code](skills/clean-code/SKILL.md)             | Any language                | Simple implementations, naming, guard clauses, logical whitespace, scoped refactoring |
+| [typescript-style](skills/typescript-style/SKILL.md) | JS, TS, JSX, TSX            | Arrows, type aliases, control flow, ESLint and Prettier templates                     |
+| [react-style](skills/react-style/SKILL.md)           | React and React frameworks  | Functional components, props, hooks, state, accessibility, framework tooling          |
+| [php-style](skills/php-style/SKILL.md)               | PHP                         | Compatible modern syntax, typing, PSR-12 defaults, formatting and static analysis     |
+| [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament | Native framework patterns, validation, authorisation, Eloquent, Pint and Larastan     |
+| [wordpress-style](skills/wordpress-style/SKILL.md)   | WordPress and WooCommerce   | WPCS, hooks, input/output security, capabilities, SQL and HPOS                        |
+
+Skills recommend companions but do not install or activate them automatically. Essential requirements
+remain in each skill so an individual installation is useful.
+
+## Compatible agents
+
+The collection uses portable frontmatter and Markdown without agent-specific execution hooks.
+Codex and Claude Code are the primary targets; other agents supporting the Agent Skills standard can
+use the same folders. Their discovery and invocation behaviour may differ. See the
+[Skills CLI agent matrix](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+## Install with the Skills CLI
+
+Use Node.js 22.20 or later. Run from the destination project for project-scoped installation; use
+`--global` for availability across projects. The CLI prompts for skills and agents unless selected
+explicitly. See the [CLI overview](https://github.com/vercel-labs/skills#readme).
+
+This working folder had no Git metadata or remote when created. Replace `<repository-owner>` with
+the actual owner after a remote is established; visibility and authentication are not assumed.
+
+```bash
+# Browse the collection, then choose what to install.
+npx skills add '<repository-owner>/ps-skills'
+
+# Install the entire collection for both agents in the current project.
+npx skills add '<repository-owner>/ps-skills' \
+  --skill '*' --agent codex claude-code
+
+# Install one skill.
+npx skills add '<repository-owner>/ps-skills' \
+  --skill typescript-style
+
+# Install globally; select the skills and agents interactively.
+npx skills add '<repository-owner>/ps-skills' --global
+
+# Preview discovery without installing.
+npx skills add '<repository-owner>/ps-skills' --list
+
+# Use a local checkout before a remote exists (replace the path).
+npx skills add /absolute/path/to/ps-skills \
+  --skill '*' --agent codex claude-code
+```
+
+For private repositories, use existing Git credentials or authenticated SSH access. Authenticate the
+repository URL first; do not embed tokens in commands or commit them. Local authenticated clones also
+work. These source formats and flags are documented in the
+[installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add).
+
+```bash
+npx skills add 'git@github.com:<repository-owner>/ps-skills.git' \
+  --skill '*' --agent codex claude-code
+```
+
+The CLI normally keeps a canonical copy and links agent folders to it; `--copy` requests independent
+copies. Project installations belong in the target project, not in this source repository's `skills/`
+folder. Review the CLI's destination summary before accepting.
+
+## Manual installation
+
+Copy the **whole skill folder**, including its assets and references. Current documented locations:
+
+| Agent       | Project scope (relative to target project) | Global scope                     |
+| ----------- | ------------------------------------------ | -------------------------------- |
+| Codex       | `.agents/skills/<skill-name>/`             | `~/.agents/skills/<skill-name>/` |
+| Claude Code | `.claude/skills/<skill-name>/`             | `~/.claude/skills/<skill-name>/` |
+
+These paths come from the [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+and [Claude Code skill documentation](https://code.claude.com/docs/en/skills#choose-where-skills-load).
+Codex also scans applicable ancestor `.agents/skills` directories within a repository. Avoid installing
+multiple copies with identical names in overlapping scopes.
+
+From this checkout, copy one skill into a target project (repeat for other skills):
+
+```bash
+mkdir -p /absolute/path/to/target-project/.agents/skills
+cp -R skills/typescript-style /absolute/path/to/target-project/.agents/skills/
+
+mkdir -p /absolute/path/to/target-project/.claude/skills
+cp -R skills/typescript-style /absolute/path/to/target-project/.claude/skills/
+```
+
+For a manual global installation:
+
+```bash
+mkdir -p ~/.agents/skills ~/.claude/skills
+cp -R skills/typescript-style ~/.agents/skills/
+cp -R skills/typescript-style ~/.claude/skills/
+```
+
+Check for an existing folder first; reconcile its changes instead of merging copies blindly. Install
+all six by repeating the copy for each directory in `skills/`. No global installation is performed by
+this repository's validation commands.
+
+## Update or remove installed skills
+
+For CLI-managed installations, review installed skills and select the intended scope:
+
+```bash
+npx skills list
+npx skills list --global
+npx skills update --project
+npx skills update --global
+npx skills remove typescript-style
+npx skills remove --global typescript-style
+```
+
+These commands are described in the [CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+Keep generated lockfiles when sharing project installations. For local sources, re-run `skills add`
+from the updated checkout. For manual copies, review upstream changes and replace only the installed
+folder you own, including its supporting files. Remove a manually installed skill by deleting that
+specific copy or symlink; leave other skills and shared sources intact.
+
+## Use the skills
+
+Agents may discover a matching description automatically. Explicit prompts make the desired standards
+clear, especially when combining skills:
+
+- “Use clean-code and typescript-style to refactor this CLI command without changing behaviour.”
+- “Use react-style and typescript-style to add this accessible form using our existing UI components.”
+- “Use php-style and laravel-style to add validation and policy checks to this endpoint.”
+- “Use wordpress-style to review this WooCommerce integration for capabilities, escaping, and HPOS.”
+
+Codex CLI supports explicit `$typescript-style` invocation; Claude Code supports `/typescript-style`.
+See [Codex invocation](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills) and
+[Claude Code invocation](https://code.claude.com/docs/en/skills#getting-started). Mention additional
+companion skills in the same request when required.
+
+## Recommended combinations
+
+| Project                      | Skills                                                                |
+| ---------------------------- | --------------------------------------------------------------------- |
+| TypeScript CLI               | clean-code, typescript-style                                          |
+| React application            | clean-code, typescript-style, react-style                             |
+| Payload CMS with React admin | clean-code, typescript-style, react-style                             |
+| Standalone PHP               | clean-code, php-style                                                 |
+| Laravel application          | clean-code, php-style, laravel-style                                  |
+| Laravel with React           | clean-code, php-style, laravel-style, typescript-style, react-style   |
+| WordPress plugin             | clean-code, php-style, wordpress-style                                |
+| WordPress with React blocks  | clean-code, php-style, wordpress-style, typescript-style, react-style |
+
+Resolve conflicts in this order:
+
+1. Explicit user instructions.
+2. Project-specific requirements.
+3. Runtime and framework compatibility.
+4. Framework-specific skills.
+5. Language-specific skills.
+6. General clean code standards.
+
+For example, WPCS takes precedence over generic PHP PSR-12 defaults. A framework-required default
+export takes precedence over the React named-export preference.
+
+## Example project instructions
+
+Add an adapted version to a target project's `AGENTS.md` after installing the relevant skills:
+
+```markdown
+# Coding standards
+
+When writing, modifying, reviewing, or refactoring code, load and apply the relevant installed
+Pretty Slick skills:
+
+- All code: clean-code.
+- JavaScript, TypeScript, JSX, TSX: typescript-style.
+- React and React frameworks: also react-style.
+- PHP: php-style.
+- Laravel, Livewire, Filament: also laravel-style.
+- WordPress and WooCommerce: also wordpress-style.
+
+Skills are separate installations. If a required skill is unavailable, report that fact and follow
+these project instructions and existing conventions; do not pretend to have loaded it.
+
+User instructions and project requirements come first, followed by runtime/framework compatibility,
+framework skills, language skills, and clean-code. Preserve behaviour during stylistic refactoring.
+Inspect existing tooling before changing it, retain approved alternatives, keep edits scoped, and
+run the relevant lint, formatting, type, analysis, and test commands. Report checks actually run.
+```
+
+Claude Code projects can place equivalent instructions in `CLAUDE.md`; do not assume every agent
+automatically reads `AGENTS.md`.
+
+## Maintain and validate
+
+Development dependencies are for validating this collection and its templates. They are not required
+to install or read individual skills. Bun is used for this new repository; commit `bun.lock` with
+dependency changes. Use Node.js 22.20+ for the validator and Skills CLI.
+
+```bash
+bun install --frozen-lockfile
+bun run check
+```
+
+The full check runs repository lint and formatting checks, then:
+
+- `bun run validate`: parses YAML, validates all six names against their directories and specification
+  constraints, checks local references and supporting files, lints preferred/discouraged TS/React
+  examples, exercises individual rule violations and runtime exceptions, checks Prettier settings and
+  fix convergence, and strictly type-checks the preferred TS and React examples. If PHP is available,
+  it also syntax-checks the preferred PHP/Laravel/WordPress examples; otherwise it reports a skip.
+- `bun run validate:install`: uses the locked Skills CLI to discover the collection, copy all six skills
+  into temporary Codex/Claude Code project directories, compare supporting files, test removal, and
+  install one skill with the default symlink method. It cleans up its temporary directories and
+  isolates CLI state/preferences. It never installs globally.
+
+The locked validation toolchain uses ESLint 9 because the tested React plugin declares support through
+that major, and TypeScript 6.0 because the tested TypeScript ESLint parser requires a version below
+6.1. Check engine/peer ranges before upgrading either; ESLint 9 is a compatibility constraint of this
+test combination, not a requirement imposed on consuming projects.
+
+The checks validate portable structure and JavaScript tooling, not real agent activation quality or
+application-specific PHP/Laravel/WordPress behaviour. Run the relevant application tooling when using
+those skills. Remote/private authentication is documented but cannot be tested without an actual
+remote. Installation paths and CLI documentation were checked on 10 December 2026; consult the linked
+upstream references when updating.
+
+For intentional repository formatting changes use `bun run format`; for normal work target changed
+files. `bun run lint:fix` is available, but review its changes before accepting them. The reusable
+[tooling reference](skills/typescript-style/references/tooling.md) explains integration into projects.
+
+## Contribute a skill
+
+1. Create `skills/<lowercase-hyphenated-name>/SKILL.md` with YAML `name` and `description`. Match the
+   name to its directory; describe the work it guides and when an agent should select it.
+2. Keep instructions concise, actionable, portable, and useful without installing companions. Link
+   lengthy examples or templates from the skill using relative paths within its own folder.
+3. Include preferred and discouraged examples, compatibility boundaries, applicable tooling, and
+   recommended companions. Avoid copying entire standards from existing skills.
+4. Update the skill tables and the expected skill list in `scripts/validate.mjs`. Extend validation
+   with meaningful examples for any new automated rules or assets, then run `bun run check`.
+5. Review instruction conflicts, supported dependency versions, and changes with another maintainer.
+
+## License
+
+[MIT](LICENSE), copyright Pretty Slick. The local package is marked private to prevent accidental npm
+publication; this does not determine any Git hosting visibility or publish this repository.
