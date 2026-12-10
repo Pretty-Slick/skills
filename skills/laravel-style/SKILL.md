@@ -1,14 +1,77 @@
 ---
 name: laravel-style
-description: Apply Pretty Slick's Laravel Action pattern, Service boundaries, framework conventions, and tooling when writing, reviewing, or refactoring Laravel, Livewire, or Filament applications.
+description: Apply Pretty Slick's Laravel Boost workflow, Action pattern, Service boundaries, and tooling when writing, reviewing, or refactoring Laravel applications, including Livewire and Filament.
 ---
 
 # Laravel Style
 
 Follow explicit user instructions, project requirements, and installed framework/runtime contracts.
-Inspect Laravel, PHP, Livewire, and Filament versions as relevant before selecting APIs or dependencies.
-Use Laravel Boost's project guidance when already installed. Recommended companions: `clean-code` and
-`php-style`; install and activate them separately. Add the TypeScript/React skills for those frontends.
+Recommended companions: `clean-code` and `php-style`; install and activate them separately. Add the
+TypeScript/React skills for those frontends.
+
+## Laravel Boost
+
+**Always use Laravel Boost when it is installed and available in a Laravel project**, including during
+code review. Boost supplies application context, framework/package guidance, documentation, and
+development/debugging tools; it complements the Pretty Slick standards below.
+
+### Discover the project before coding or reviewing
+
+- Check `composer.json` for `laravel/boost` (including `require-dev`) and confirm installed versions
+  from `composer.lock` or Composer. Check whether the agent can access the project's Boost MCP server;
+  a declared dependency or saved MCP entry alone does not prove that the server is available.
+- Discover the exposed Boost tools/resources and use them to understand the application's environment,
+  architecture, configuration, and installed packages. Identify actual PHP, Laravel, and relevant
+  package versions, including Livewire and Filament where present. Read applicable Boost guidelines
+  and project-specific instructions before implementing functionality.
+- Use available Boost tools to inspect configuration, database schemas, registered routes, existing
+  Artisan commands, package versions, application errors, and logs as relevant to the task. Do not
+  assume the project's configuration or package capabilities when Boost can provide the facts.
+- Prefer Boost's version-specific Laravel/package documentation over remembered APIs. Search it
+  before implementing unfamiliar functionality or behaviour that varies by framework/package version.
+  Apply this to Laravel, Livewire, Filament, Inertia, Pest, Cashier, Sanctum, Horizon, Octane, and other
+  supported ecosystem packages. Verify the installed server's coverage rather than assuming that
+  every tool or package is supported.
+
+### Install or connect Boost when needed
+
+If Boost is missing, check its current installation requirements/options in the
+[official Boost documentation](https://laravel.com/docs/boost#installation) and the candidate release's
+Composer constraints against the project's PHP/Laravel versions before installing. Use a compatible
+release; do not hardcode a compatibility matrix that can become stale.
+
+Where compatible, install it as a development dependency and configure it for the coding agent in use:
+
+```bash
+composer require laravel/boost --dev
+php artisan boost:install
+```
+
+- Never install Boost as a production dependency. Inspect Composer's proposed changes (using a dry run
+  where useful); do not upgrade PHP, Laravel, or unrelated dependencies solely to accommodate Boost.
+  Select a compatible release constraint when needed instead of forcing dependency upgrades.
+- Before running the installer, inspect existing MCP configuration, agent instructions, custom
+  guidelines, and the documented installation options. Check `php artisan help boost:install` for
+  options supported by the installed release, then select the agent/features appropriate to the project.
+- Preserve existing MCP servers, agent instructions, and custom guidelines. Review generated changes
+  and merge only intended Boost configuration/guidance; do not overwrite custom content. Do not modify
+  unrelated global agent configuration without approval. Use the agent's supported project/local
+  setup where available; do not assume every registration command is project-scoped.
+- If Boost is installed but disconnected, use the documented setup for the current agent to connect
+  it without reinstalling unnecessarily. Verify that its MCP tools are accessible after configuration.
+- If Boost is incompatible, inaccessible, or cannot be installed within the current environment,
+  report the limitation and continue with existing project tools and official version-specific
+  documentation. Do not claim to have used unavailable Boost tools.
+
+### Combine Boost with Pretty Slick conventions
+
+Use Boost for framework knowledge, version-specific documentation, application context, package
+implementation guidance, and development/debugging tools. Continue using Pretty Slick skills for code
+style, logical whitespace, naming, development practices, Action/Service architecture, and abstraction
+and responsibility boundaries. Boost does not replace these standards: retain the flat `app/Actions`
+directory, verb-led names without an `Action` suffix, public `handle()` entry point, payload-first
+signatures, and justified Service boundaries described below. Resolve conflicts using the user,
+project, and runtime precedence established above; explain necessary exceptions.
 
 ## Implementation
 

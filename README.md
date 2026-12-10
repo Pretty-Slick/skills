@@ -16,7 +16,7 @@ guarantee that an agent activates it for every task.
 | [typescript-style](skills/typescript-style/SKILL.md) | JS, TS, JSX, TSX            | Arrows, type aliases, control flow, ESLint and Prettier templates                      |
 | [react-style](skills/react-style/SKILL.md)           | React and React frameworks  | Functional components, props, hooks, state, accessibility, framework tooling           |
 | [php-style](skills/php-style/SKILL.md)               | PHP                         | Compatible modern syntax, typing, PSR-12 defaults, formatting and static analysis      |
-| [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament | Actions, Service boundaries, validation, authorisation, Eloquent, Pint and Larastan    |
+| [laravel-style](skills/laravel-style/SKILL.md)       | Laravel, Livewire, Filament | Laravel Boost, Actions, Service boundaries, Eloquent, Pint and Larastan                |
 | [wordpress-style](skills/wordpress-style/SKILL.md)   | WordPress and WooCommerce   | WPCS, hooks, input/output security, capabilities, SQL and HPOS                         |
 
 Skills recommend companions but do not install or activate them automatically. Essential requirements
@@ -48,6 +48,13 @@ Apply new conventions within the scope of the task. Inspect existing architectur
 APIs and behaviour, update all callers for intentional signature changes, and explain necessary
 exceptions. Do not move existing nested Actions during unrelated work or restructure an application
 without explicit approval. Laravel Action directories and entry points do not apply to other frameworks.
+
+The [Laravel Boost workflow](skills/laravel-style/SKILL.md#laravel-boost) requires using Boost whenever
+it is installed and available, starting with project discovery and version-specific documentation.
+Install missing Boost as a development dependency where compatible, preserving existing MCP settings
+and agent instructions. If unavailable, use existing tools and version-specific documentation. Boost
+provides framework/application context; Pretty Slick's styling and Action/Service conventions continue
+to apply.
 
 ## Compatible agents
 
